@@ -2,15 +2,15 @@
 
 ![Demo](demo.gif)
 
-Deep system update, cleanup & performance tuning for Linux. One script, zero dependencies, fully revertible. **Bilingual** — English/German UI, auto-detected from `$LANG` (override with `--lang=de|en`).
+Deep system update, cleanup & performance tuning for Linux. One script, no extra dependencies, tracked config changes can be restored. **Bilingual** — English/German UI, auto-detected from `$LANG` (override with `--lang=de|en`).
 
 Supports **Arch** (+ CachyOS, EndeavourOS, Manjaro), **Debian/Ubuntu** (+ Mint, Pop!_OS), **Fedora** (+ Nobara) and **openSUSE** — auto-detected via `os-release`.
 
 ```
 sudo ./adhyper-linux.sh              # interactive TUI
-sudo ./adhyper-linux.sh --dry-run    # preview everything, change nothing
+sudo ./adhyper-linux.sh --dry-run    # preview, nothing is applied
 sudo ./adhyper-linux.sh --all        # run all core modules non-interactively
-sudo ./adhyper-linux.sh --revert     # undo ALL tweaks
+sudo ./adhyper-linux.sh --revert     # restore tracked files and services
 sudo ./adhyper-linux.sh --lang=en    # force English UI
 ```
 
@@ -36,8 +36,9 @@ sudo ./adhyper-linux.sh --lang=en    # force English UI
 
 ## Safety
 
-- **Dry-run mode** (`--dry-run` or toggle `d` in the menu) shows every command and config file without executing anything.
+- **Dry-run mode** (`--dry-run` or toggle `d` in the menu) shows the commands and config files without applying them. It still writes a log file.
 - Every file the script creates or modifies is tracked in `/etc/adhyper-backup/`. `--revert` restores originals, removes created files and re-enables disabled services.
+- **What `--revert` cannot bring back:** installed updates, removed packages and anything the cleanup deleted (caches, old kernels, logs, coredumps).
 - Risky options (`mitigations=off`, DNS change, disabling bluetooth/cups) always require explicit interactive confirmation — they are **never** applied by `--all`.
 - No snakeoil: no `drop_caches` "RAM cleaners", no preload, no placebo tweaks.
 
